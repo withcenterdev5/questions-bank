@@ -10,6 +10,7 @@ class SettingsScreen extends StatelessWidget {
     final user = User(name: 'Ronnie Cutamora', email: 'ronniecutamora47@gmail.com');
     return Scaffold(
       appBar: AppBar(
+        centerTitle: false,
         title: Text("Settings"),
       ),
       body: Center(
