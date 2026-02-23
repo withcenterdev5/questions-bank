@@ -1,10 +1,55 @@
+import 'package:code_without_ai/models/destination.model.dart';
+import 'package:code_without_ai/screens/about/about.screen.dart';
 import 'package:code_without_ai/screens/home/home.screen.dart';
+import 'package:code_without_ai/screens/settings/settings.screen.dart';
+import 'package:code_without_ai/widgets/scaffold_with_navigation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+final _navigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
 
-final appRouter = GoRouter(
+
+const destinations = [
+  Destination(label: 'Home', icon: Icons.home),
+  Destination(label: 'Explore', icon: Icons.search),
+  Destination(label: 'Settings', icon: Icons.settings),
+];
+
+
+final router = GoRouter(
+  debugLogDiagnostics: true,
+  initialLocation: '/',
+  navigatorKey: _navigatorKey,
   routes: [
-    GoRoute(path: '/', builder: (context, state) => HomeScreen(title: 'Home'),),
-    GoRoute(path: '/settings', builder: (context, state) => Placeholder(),),
+    StatefulShellRoute.indexedStack(
+      builder: (context, state, navigationShell) {
+        return ScaffoldWithNavigation(navigationShell: navigationShell);
+      },
+      branches: [
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: '/',
+              builder: (context, state) => HomeScreen(),
+            ),
+          ]
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: '/about',
+              builder: (context, state) => AboutScreen(),
+            ),
+          ]
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: '/Settings',
+              builder: (context, state) => SettingsScreen(),
+            ),
+          ]
+        ),
+      ],
+    )
   ]
 );

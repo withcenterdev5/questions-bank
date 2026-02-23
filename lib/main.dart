@@ -11,15 +11,13 @@ class MyApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return widget(
-      child: MaterialApp.router(
-        routerConfig: appRouter,
+    return MaterialApp.router(
+        routerConfig: router,
         title: 'Mastering the basics',
         theme: ThemeData(
           colorScheme: .fromSeed(seedColor: const Color.fromARGB(255, 207, 2, 104)),
         ),
-      ),
-    );
+      );
   }
 }
 
