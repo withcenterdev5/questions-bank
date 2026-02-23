@@ -1,6 +1,7 @@
 import 'package:code_without_ai/providers/post/post.provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:shimmer/shimmer.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -29,7 +30,7 @@ class HomeScreen extends StatelessWidget {
   Widget _buildBody(BuildContext context, PostProvider provider) {
     // State 1 — Loading
     if (provider.isLoadingPosts) {
-      return const Center(child: CircularProgressIndicator());
+      return _buildShimmerList(context);
     }
 
     // State 2 — Error
@@ -103,6 +104,85 @@ class HomeScreen extends StatelessWidget {
           );
         },
       ),
+    );
+  }
+  /// Renders a shimmer-animated skeleton that mimics the shape of a real card.
+  ///
+  /// [Shimmer.fromColors] sweeps a highlight color across its child.
+  /// The child is built from plain grey boxes that match the layout of
+  Widget _buildShimmerList(BuildContext context) {
+    return ListView.builder(
+      // Fake a fixed number of skeleton cards while loading
+      itemCount: 6,
+      itemBuilder: (context, index) {
+        return Shimmer.fromColors(
+          baseColor: Colors.grey.shade300,      // the dull base
+          highlightColor: Colors.grey.shade100, // the sweeping shine
+          child: Card(
+            margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Mimics the title
+                  Container(
+                    width: double.infinity,
+                    height: 20,
+                    decoration: BoxDecoration(
+                      color: Colors.grey,
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  // Mimics the first line of content
+                  Container(
+                    width: double.infinity,
+                    height: 14,
+                    decoration: BoxDecoration(
+                      color: Colors.grey,
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  // Mimics the second line of content (shorter)
+                  Container(
+                    width: MediaQuery.of(context).size.width * 0.6,
+                    height: 14,
+                    decoration: BoxDecoration(
+                      color: Colors.grey,
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  // Mimics the author + date row
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Container(
+                        width: 80,
+                        height: 12,
+                        decoration: BoxDecoration(
+                          color: Colors.grey,
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                      ),
+                      Container(
+                        width: 60,
+                        height: 12,
+                        decoration: BoxDecoration(
+                          color: Colors.grey,
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
     );
   }
 }
