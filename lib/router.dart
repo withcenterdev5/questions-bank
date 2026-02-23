@@ -1,4 +1,5 @@
 import 'package:code_without_ai/models/destination.model.dart';
+import 'package:code_without_ai/models/user/user.model.dart';
 import 'package:code_without_ai/screens/about/about.screen.dart';
 import 'package:code_without_ai/screens/home/home.screen.dart';
 import 'package:code_without_ai/screens/settings/profile/profile.screen.dart';
@@ -48,7 +49,7 @@ final router = GoRouter(
               path: '/settings',
               builder: (context, state) => SettingsScreen(),
               routes: [
-                GoRoute(path: 'profile', builder: (context, state) => ProfileScreen())
+                GoRoute(path: 'profile', builder: (context, state) => ProfileScreen(user: state.extra as User,), )
               ]
             ),
           ]
