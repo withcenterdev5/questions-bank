@@ -5,8 +5,13 @@ class AboutScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: Text("This is the about page"),
+    return Scaffold(
+      appBar: AppBar(
+        title: Text("About"),
+      ),
+      body: Center(
+        child: Text("About Screen"),
+      ),
     );
   }
 }
