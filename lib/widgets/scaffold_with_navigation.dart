@@ -14,7 +14,14 @@ class ScaffoldWithNavigation extends StatelessWidget {
         selectedIndex: navigationShell.currentIndex,
         onDestinationSelected: navigationShell.goBranch,
         indicatorColor: Theme.of(context).primaryColor,
-        destinations: destinations.map((destination) => NavigationDestination(icon: Icon(destination.icon), label: destination.label, selectedIcon: Icon(destination.icon, color: Colors.white,),)).toList(),
+        destinations: destinations.map((destination) => NavigationDestination(
+          icon: Icon(destination.icon), 
+          label: destination.label, 
+          selectedIcon: Icon(
+            destination.icon, 
+            color: Colors.white,
+          ),
+        )).toList(),
       ),
     );
   }
