@@ -15,7 +15,7 @@ class MyApp extends StatelessWidget {
         routerConfig: router,
         title: 'Mastering the basics',
         theme: ThemeData(
-          colorScheme: .fromSeed(seedColor: const Color.fromARGB(255, 207, 2, 104)),
+          colorScheme: .fromSeed(seedColor: const Color.fromARGB(255, 255, 228, 106)),
         ),
       );
   }
