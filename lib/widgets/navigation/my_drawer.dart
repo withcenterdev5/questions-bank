@@ -1,4 +1,4 @@
-import 'package:code_without_ai/screens/widgets/navigation/navgiation.widget.dart';
+import 'package:code_without_ai/widgets/navigation/navgiation.widget.dart';
 import 'package:flutter/material.dart';
 
 class MyDrawer extends StatelessWidget {
