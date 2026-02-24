@@ -1,7 +1,0 @@
-a json file also known as JavaScript Object Notation is like JavaScript object but uses string for both key and values e.g.,
-
-{
-    "name":"ronnie",
-    "age":24
-
-}
