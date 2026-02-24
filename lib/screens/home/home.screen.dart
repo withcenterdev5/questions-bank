@@ -1,4 +1,3 @@
-import 'package:code_without_ai/widgets/navigation/my_drawer.dart';
 import 'package:flutter/material.dart';
 
 
@@ -12,7 +11,6 @@ class HomeScreen extends StatelessWidget {
         title: Text("Home"),
       ),
       body: Center( child: Text("Home")),
-      drawer: MyDrawer()
     );
   }
 }

@@ -1,4 +1,3 @@
-import 'package:code_without_ai/widgets/navigation/my_drawer.dart';
 import 'package:flutter/material.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -11,7 +10,6 @@ class SettingsScreen extends StatelessWidget {
         title: Text("Settings"),
       ),
       body: Center( child: Text("Settings"),),
-      drawer: MyDrawer()
     );
   }
 }
