@@ -26,7 +26,7 @@ class MyApp extends StatelessWidget {
         title: 'Mastering the basics',
         theme: ThemeData(
           colorScheme: ColorScheme.fromSeed(
-            seedColor: const Color.fromARGB(255, 255, 228, 106),
+            seedColor: const Color.fromARGB(255, 23, 4, 98),
           ),
         ),
       ),
