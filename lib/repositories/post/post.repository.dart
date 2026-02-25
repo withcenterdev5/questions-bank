@@ -1,5 +1,5 @@
 import 'package:code_without_ai/models/post/post.model.dart';
-import 'package:code_without_ai/services/posts.service.dart';
+import 'package:code_without_ai/services/post.service.dart';
 
 class PostRepository {
   final PostService _service;
