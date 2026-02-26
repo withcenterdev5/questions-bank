@@ -3,7 +3,7 @@ import 'package:code_without_ai/widgets/navigation/app_shell.widget.dart';
 import 'package:go_router/go_router.dart';
 import 'package:code_without_ai/screens/home/home.screen.dart';
 import 'package:code_without_ai/screens/settings/settings.screen.dart';
-
+//TODO: implement statefulshellroute
 final router = GoRouter(
   debugLogDiagnostics: true,
   initialLocation: '/',

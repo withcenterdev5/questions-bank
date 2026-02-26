@@ -8,4 +8,14 @@ class PostRepository {
   Future<List<Post>> fetchPosts() async{
     return await _service.getPosts();
   }
+
+  Future<void> uploadPost(Post post) async {
+     return await _service.createPost(post);
+  }
+  Future<void> editPost(int id, Post post) async {
+    return await _service.updatePost(id, post);
+  }
+  Future<int> removePost(int id) async {
+    return await _service.deletePost(id);
+  }
 }

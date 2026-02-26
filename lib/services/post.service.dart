@@ -6,17 +6,49 @@ class PostService {
   
   PostService();
   
-
-  Future<List<Post>> getPosts() async{
+  //create
+  Future<void> createPost(Post post) async {
     final db = await DatabaseHelper.instance.database;
-    final rows = await db.query('posts');
-    if(rows.isEmpty){
-      await _seedPosts(db);
-      final seededPosts = await db.query('posts');
-      _parseRows(seededPosts);
-    }
-    return _parseRows(rows);
+    await db.insert('posts', {
+      'title':post.title, 
+      'content':post.content, 
+      'author': post.author,
+      'date': post.date.toIso8601String()
+    });
   }
+  //read
+  Future<List<Post>> getPosts() async{
+    return Future.delayed(Duration(seconds: 2), () async {
+      final db = await DatabaseHelper.instance.database;
+      final rows = await db.query('posts');
+      if(rows.isEmpty){
+        //await _seedPosts(db);
+        //final seededPosts = await db.query('posts');
+        //_parseRows(seededPosts);
+        return [];
+      }
+      return _parseRows(rows);
+    },);
+  }
+
+  //update 
+  Future<void> updatePost(int id, Post post) async {
+    final db = await DatabaseHelper.instance.database;
+    await db.update('posts', {
+      'title': post.title,
+      'content': post.content,
+      'author': post.author,
+      'date': post.date.toIso8601String()
+    },where: 'id = ?', whereArgs: [id] );
+  }
+
+
+  //delete
+  Future<int> deletePost(int id) async {
+    final db = await DatabaseHelper.instance.database;
+    return await db.delete('posts', where: 'id = ?', whereArgs: [id]);
+  }
+
 
   Future<void> _seedPosts(Database db) async {
 
@@ -32,7 +64,7 @@ class PostService {
   }
 
   List<Post> _parseRows(List<Map<String, dynamic>> rows){
-    return rows.map((row) => Post(title: row['title'] as String, content: row['content'] as String, author: row['author'] as String, date: DateTime.parse(row['date'] as String))).toList();
+    return rows.map((row) => Post(id: row['id'], title: row['title'] as String, content: row['content'] as String, author: row['author'] as String, date: DateTime.parse(row['date'] as String))).toList();
   }
 
 }
