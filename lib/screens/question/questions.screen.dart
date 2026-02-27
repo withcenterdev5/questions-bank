@@ -56,7 +56,7 @@ class QuestionsScreen extends StatelessWidget {
                 ),
                 SizedBox(height: 30),
                 Text('A: ${question.answer}', style: Theme.of(context).textTheme.bodyLarge,),
-                Text('Timer: ${question.timer}', style: Theme.of(context).textTheme.bodyLarge,),
+                Text('Timer: ${question.timer} seconds', style: Theme.of(context).textTheme.bodyLarge,),
 
               ],
             ),
