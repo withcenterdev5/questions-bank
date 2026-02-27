@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 
 class CreateQuestionScreen extends StatelessWidget {
-  const CreateQuestionScreen({super.key});
+  CreateQuestionScreen({super.key});
+
+  final TextEditingController nameController = .new();
+  final TextEditingController answerController = .new();
+  final TextEditingController timerController = .new();
 
   @override
   Widget build(BuildContext context) {
@@ -9,10 +13,32 @@ class CreateQuestionScreen extends StatelessWidget {
       appBar: AppBar(
         title: Text("Create Question"),
         centerTitle: false,
+        backgroundColor: Theme.of(context).primaryColorLight,
       ),
       body: Center(
         child: 
-        Text("Create Question Screen"),
+        Column(
+          children: [
+            TextField(
+              controller: nameController,
+              decoration: InputDecoration(
+                labelText: "Question"
+              ),
+            ),
+            TextField(
+              controller: answerController,
+              decoration: InputDecoration(
+                labelText: "Answer"
+              ),
+            ),
+            TextField(
+              controller: timerController,
+              decoration: InputDecoration(
+                labelText: "Timer in Seconds"
+              ),
+            ),
+          ],
+        )
       ),
     );
   }
