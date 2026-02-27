@@ -15,6 +15,7 @@ class CreateQuestionScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    //TODO: prevent a question with the same no. from being inserted
     return Scaffold(
       appBar: AppBar(
         title: Text("Create Question"),
