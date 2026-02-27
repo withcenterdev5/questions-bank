@@ -22,7 +22,7 @@ class HomeScreen extends StatelessWidget {
               SizedBox(height: 30,),
               Icon(Icons.question_answer_sharp, size: 80.0,),
               SizedBox(height: 30,),
-              Text("A One Stop Shop Where You Can Create, Read, Update and Delete quesitons", style: Theme.of(context).textTheme.headlineLarge,),
+              Text("A One Stop Shop Where You Can Create, Read, Update and Delete Questions", style: Theme.of(context).textTheme.headlineLarge,),
               Divider(),
               SizedBox(height: 60,),
               Column(
