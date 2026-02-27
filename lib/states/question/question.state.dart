@@ -53,6 +53,22 @@ class QuestionState extends ChangeNotifier{
     }
   }
 
+  //UPDATE
+  void updateQuestion(String id, Question question){
+    _isLoading = true;
+    _error = null;
+    notifyListeners();
+    try {
+      _questionRepository.udpateQuestion(id, question);
+      getQuestions();
+    } catch (e) {
+      _error = e.toString();
+    }finally{
+      _isLoading  = false;
+      notifyListeners();
+    }
+  }
+
 
 
 }

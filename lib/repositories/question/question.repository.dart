@@ -19,6 +19,11 @@ class QuestionRepository {
   return _parseRows(resultSet);
  }
 
+ //UPDATE
+ void udpateQuestion(String id, Question question){
+  _questionService.updateQuestion(id, question);
+ }
+
   List<Question> _parseRows(ResultSet resultSet){
     return resultSet.rows.map((row) => Question(id: row[0] as String, name: row[1] as String, answer: row[2] as String, timer: row[3] as String)).toList();
   }

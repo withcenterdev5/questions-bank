@@ -19,4 +19,8 @@ class QuestionService {
   ResultSet getQuestions(){
     return  DBHelper.getQuestions();
   }
+
+  void updateQuestion(String id, Question question){
+    DBHelper.updateQuestion(id, question);
+  }
 }

@@ -40,16 +40,18 @@ class DBHelper {
   }
 
   // ── Update ────────────────────────────────────────────
-  static void updateQuestion(int id, Question question) {
-    database.execute(
-      'UPDATE questions SET name = ?, answer = ?, timer = ?, WHERE id = ?',
-      [question.name, question.answer, question.timer, id],
-    );
+  static void updateQuestion(String id, Question question) {
+    // database.execute(
+    //   'UPDATE questions SET name = ?, answer = ?, timer = ?, WHERE id = ?',
+    //   [question.name, question.answer, question.timer, id],
+    // );
+    // use single quote inside double quotes is the correct way
+    database.execute("UPDATE questions SET name = '${question.name}', answer = '${question.answer}', timer = '${question.timer}' WHERE id = $id");
     debugPrint('Question updated sucessfully.');
   }
 
   // ── Delete ────────────────────────────────────────────
-  static void deleteQuestion(int id) {
+  static void deleteQuestion(String id) {
     database.execute('DELETE FROM questions WHERE id = ?', [id]);
     debugPrint('Question deleted sucessfully.');
   }

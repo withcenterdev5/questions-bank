@@ -1,5 +1,7 @@
+import 'package:code_without_ai/models/question/question.model.dart';
 import 'package:code_without_ai/states/question/question.state.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 class QuestionsScreen extends StatelessWidget {
@@ -38,7 +40,13 @@ class QuestionsScreen extends StatelessWidget {
             child: Column(
               mainAxisAlignment: .center,
               children: [
-                Text(question.name)
+                Row(
+                  mainAxisAlignment: .spaceBetween,
+                  children: [
+                    Text(question.name),
+                    IconButton(onPressed: (){ _showEditDialog(context, question); }, icon: Icon(Icons.edit))
+                  ],
+                )
               ],
             ),
           ),
@@ -47,5 +55,30 @@ class QuestionsScreen extends StatelessWidget {
     );
 
 
+  }
+
+  void _showEditDialog(BuildContext context, Question question) {
+
+
+    final TextEditingController nameController = .new(text: question.name);
+
+
+    showDialog(context: context, builder: (context) {
+      return AlertDialog(
+        title: Text("Edit question"),
+        content: Column(
+          mainAxisSize: .min,
+          children: [
+            TextField(
+              controller: nameController,
+            )
+          ],
+        ),
+        actions: [
+          TextButton(onPressed: (){Navigator.of(context).pop(); }, child: Text("cancel")),
+          TextButton(onPressed: (){ context.read<QuestionState>().updateQuestion(question.id, Question(id: question.id, name: nameController.text, answer: question.answer, timer: question.timer)); Navigator.of(context).pop(); }, child: Text("save")),
+        ],
+      );
+    },);
   }
 }
