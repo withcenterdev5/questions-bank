@@ -6,6 +6,8 @@ import 'package:code_without_ai/repositories/question/question.repository.dart';
 import 'package:flutter/material.dart';
 
 class QuestionState extends ChangeNotifier{
+  
+
   //question has three states, loaded questions, loading, error
   List<Question> _questions = [];
   bool _isLoading = false;
@@ -16,7 +18,9 @@ class QuestionState extends ChangeNotifier{
   String? get error => _error;
 
   final QuestionRepository _questionRepository;
-  QuestionState(this._questionRepository);
+  QuestionState(this._questionRepository){
+    getQuestions();
+  }
 
   //CREATE
   void createQuestion(Question question){
@@ -39,7 +43,7 @@ class QuestionState extends ChangeNotifier{
     _error = null;
     notifyListeners();
     try {
-      _questionRepository.getQuestions();
+    _questionRepository.getQuestions();
     } catch (e) {
       _error = e.toString();
     }finally{

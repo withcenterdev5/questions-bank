@@ -18,14 +18,7 @@ class DBHelper {
     final path = join(Directory.systemTemp.path, 'app.db');
     final db = sqlite3.open(path);
 
-    db.execute('''
-      CREATE TABLE IF NOT EXISTS questions (
-        id    INTEGER PRIMARY KEY AUTOINCREMENT,
-        name  TEXT NOT NULL,
-        answer TEXT NOT NULL,
-        timer INT NOT NULL,
-      )
-    ''');
+    db.execute("create table if not exists questions (id varchar(64), name text, answer text, timer int)");
 
     return db;
   }
@@ -33,8 +26,8 @@ class DBHelper {
   // ── Create ────────────────────────────────────────────
   static void insertQuestion(Question question) {
     database.execute(
-      'INSERT INTO users (name, answer, timer) VALUES (?, ?, ?)',
-      [question.name, question.answer, question.timer],
+      'INSERT INTO questions (id, name, answer, timer) VALUES (?, ?, ?, ?)',
+      [question.id, question.name, question.answer, question.timer],
     );
     debugPrint('Question inserted sucessfully.');
   }

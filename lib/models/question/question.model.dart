@@ -1,7 +1,7 @@
 class Question{
-  final int? id;
+  final String id;
   final String name;
   final String answer;
-  final int timer;
-  Question({this.id, required this.name, required this.answer, required this.timer});
+  final String timer;
+  Question({required this.id, required this.name, required this.answer, required this.timer});
 }

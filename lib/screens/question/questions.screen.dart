@@ -33,10 +33,14 @@ class QuestionsScreen extends StatelessWidget {
       itemBuilder: (context, index) {
         final question = questionState.questions[index];
         return Card(
-          child: Column(
-            children: [
-              Text(question.name)
-            ],
+          child: Padding(
+            padding: const EdgeInsets.all(15.0),
+            child: Column(
+              mainAxisAlignment: .center,
+              children: [
+                Text(question.name)
+              ],
+            ),
           ),
         );
       },
