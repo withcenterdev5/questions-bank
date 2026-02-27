@@ -29,49 +29,54 @@ class QuestionsScreen extends StatelessWidget {
       );
     }
     //3. success state -> questions loaded
-    return ListView.builder(
-      itemCount: questionState.questions.length,
-      itemBuilder: (context, index) {
-        final question = questionState.questions[index];
-        return Card(
-          margin: EdgeInsets.all(15.00),
-          child: Padding(
-            padding: const EdgeInsets.all(15.0),
-            child: Column(
-              mainAxisAlignment: .center,
-              children: [
-                Row(
-                  mainAxisAlignment: .spaceBetween,
-                  children: [
-                    Text('Q: ${question.name}', style: Theme.of(context).textTheme.titleLarge,),
-                    Row(
-                      mainAxisAlignment: .end,
-                      children: [
-                        IconButton(onPressed: (){ _showEditDialog(context, question); }, icon: Icon(Icons.edit)),
-                        IconButton(onPressed: (){ _showDeleteDialog(context, question); }, icon: Icon(Icons.delete, color: Colors.red,)),
-                      ],
-                    )
-                  ],
-                ),
-                Row(
-                  mainAxisAlignment: .start,
-                  children: [
-                    Text('A: ${question.answer}', style: Theme.of(context).textTheme.titleLarge,),
-                  ],
-                ),
-                SizedBox(height: 20,),
-                Row(
-                  mainAxisAlignment: .start,
-                  children: [
-                    Text('Time Limit: ${question.timer} seconds', style: Theme.of(context).textTheme.bodyLarge,),
-                  ],
-                ),
-
-              ],
-            ),
-          ),
-        );
+    return RefreshIndicator(
+      onRefresh: () async {
+        context.read<QuestionState>().getQuestions();
       },
+      child: ListView.builder(
+        itemCount: questionState.questions.length,
+        itemBuilder: (context, index) {
+          final question = questionState.questions[index];
+          return Card(
+            margin: EdgeInsets.all(15.00),
+            child: Padding(
+              padding: const EdgeInsets.all(15.0),
+              child: Column(
+                mainAxisAlignment: .center,
+                children: [
+                  Row(
+                    mainAxisAlignment: .spaceBetween,
+                    children: [
+                      Text('Q: ${question.name}', style: Theme.of(context).textTheme.titleLarge,),
+                      Row(
+                        mainAxisAlignment: .end,
+                        children: [
+                          IconButton(onPressed: (){ _showEditDialog(context, question); }, icon: Icon(Icons.edit)),
+                          IconButton(onPressed: (){ _showDeleteDialog(context, question); }, icon: Icon(Icons.delete, color: Colors.red,)),
+                        ],
+                      )
+                    ],
+                  ),
+                  Row(
+                    mainAxisAlignment: .start,
+                    children: [
+                      Text('A: ${question.answer}', style: Theme.of(context).textTheme.titleLarge,),
+                    ],
+                  ),
+                  SizedBox(height: 20,),
+                  Row(
+                    mainAxisAlignment: .start,
+                    children: [
+                      Text('Time Limit: ${question.timer} seconds', style: Theme.of(context).textTheme.bodyLarge,),
+                    ],
+                  ),
+      
+                ],
+              ),
+            ),
+          );
+        },
+      ),
     );
 
 
@@ -81,6 +86,8 @@ class QuestionsScreen extends StatelessWidget {
 
 
     final TextEditingController nameController = .new(text: question.name);
+    final TextEditingController answerController = .new(text: question.answer);
+    final TextEditingController timerController = .new(text: question.timer);
 
 
     showDialog(context: context, builder: (context) {
@@ -91,12 +98,18 @@ class QuestionsScreen extends StatelessWidget {
           children: [
             TextField(
               controller: nameController,
-            )
+            ),
+            TextField(
+              controller: answerController,
+            ),
+            TextField(
+              controller: timerController,
+            ),
           ],
         ),
         actions: [
           TextButton(onPressed: (){Navigator.of(context).pop(); }, child: Text("cancel")),
-          TextButton(onPressed: (){ context.read<QuestionState>().updateQuestion(question.id, Question(id: question.id, name: nameController.text, answer: question.answer, timer: question.timer)); Navigator.of(context).pop(); }, child: Text("save")),
+          TextButton(onPressed: (){ context.read<QuestionState>().updateQuestion(question.id, Question(id: question.id, name: nameController.text, answer: answerController.text, timer: timerController.text)); Navigator.of(context).pop(); }, child: Text("save")),
         ],
       );
     },);
