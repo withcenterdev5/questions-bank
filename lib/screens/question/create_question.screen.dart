@@ -7,12 +7,12 @@ class CreateQuestionScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("CreateQuestion"),
+        title: Text("Create Question"),
         centerTitle: false,
       ),
       body: Center(
         child: 
-        Text("CreateQuestion Screen"),
+        Text("Create Question Screen"),
       ),
     );
   }

@@ -28,8 +28,8 @@ class HomeScreen extends StatelessWidget {
               Column(
                 mainAxisAlignment: .center,
                 children: [
-                  FilledButton(onPressed: (){ context.go('/create'); }, child: Text("Create a question")),
-                  FilledButton(onPressed: (){ context.go('/questions'); }, child: Text("View all questions")),
+                  FilledButton(onPressed: (){ context.push('/create'); }, child: Text("Create a question")),
+                  FilledButton(onPressed: (){ context.push('/questions'); }, child: Text("View all questions")),
                 ],
               ),
             ],
