@@ -1,28 +1,29 @@
+import 'package:code_without_ai/models/question/question.model.dart';
+import 'package:flutter/material.dart';
 import 'package:sqlite3/sqlite3.dart';
-import 'package:path_provider/path_provider.dart';
+import 'dart:io';
+import 'package:path/path.dart';
 
 class DBHelper {
   static Database? _db;
 
   // ── Init ──────────────────────────────────────────────
-  static Future<Database> get database async {
+  static Database get database {
     if (_db != null) return _db!;
-    _db = await _initDB();
+    _db = _initDB();
     return _db!;
   }
 
-  static Future<Database> _initDB() async {
-    //final path = join(Directory.systemTemp.path, 'app.db'); using the path package to get the database path
-    final dir = await getApplicationDocumentsDirectory();
-    final dbPath = '${dir.path}/app.db';
-    final db = sqlite3.open(dbPath);
+  static Database _initDB() {
+    final path = join(Directory.systemTemp.path, 'app.db');
+    final db = sqlite3.open(path);
 
     db.execute('''
       CREATE TABLE IF NOT EXISTS questions (
         id    INTEGER PRIMARY KEY AUTOINCREMENT,
         name  TEXT NOT NULL,
         answer TEXT NOT NULL,
-        timer INTEGER NOT NULL,
+        timer INT NOT NULL,
       )
     ''');
 
@@ -30,34 +31,38 @@ class DBHelper {
   }
 
   // ── Create ────────────────────────────────────────────
-  static  insertUser(String name, String email){
-     await database.execute(
-      'INSERT INTO users (name, email) VALUES (?, ?)',
-      [name, email],
+  static void insertQuestion(Question question) {
+    database.execute(
+      'INSERT INTO users (name, answer, timer) VALUES (?, ?, ?)',
+      [question.name, question.answer, question.timer],
     );
+    debugPrint('Question inserted sucessfully.');
   }
 
   // ── Read ──────────────────────────────────────────────
-  static List<Row> getUsers() {
-    return database.select('SELECT * FROM users');
+  static ResultSet getQuestions() {
+    final ResultSet resultSet = database.select('SELECT * FROM questions');
+    debugPrint('Questions fetched sucessfully.');
+    return(resultSet);
   }
 
   // ── Update ────────────────────────────────────────────
-  static void updateUser(int id, String name, String email) {
+  static void updateQuestion(int id, Question question) {
     database.execute(
-      'UPDATE users SET name = ?, email = ? WHERE id = ?',
-      [name, email, id],
+      'UPDATE questions SET name = ?, answer = ?, timer = ?, WHERE id = ?',
+      [question.name, question.answer, question.timer, id],
     );
+    debugPrint('Question updated sucessfully.');
   }
 
   // ── Delete ────────────────────────────────────────────
-  static void deleteUser(int id) {
-    database.execute('DELETE FROM users WHERE id = ?', [id]);
+  static void deleteQuestion(int id) {
+    database.execute('DELETE FROM questions WHERE id = ?', [id]);
+    debugPrint('Question deleted sucessfully.');
   }
 
   // ── Close (call when done) ────────────────────────────
   static void close() {
-    _db?.dispose();
     _db = null;
   }
-}a
+}
