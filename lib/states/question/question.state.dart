@@ -29,6 +29,7 @@ class QuestionState extends ChangeNotifier{
     notifyListeners();
     try {
       _questionRepository.createQuestion(question);
+      getQuestions();
     } catch (e) {
       _error = e.toString();
     }finally{
@@ -43,7 +44,7 @@ class QuestionState extends ChangeNotifier{
     _error = null;
     notifyListeners();
     try {
-    _questionRepository.getQuestions();
+    _questions = _questionRepository.getQuestions();
     } catch (e) {
       _error = e.toString();
     }finally{

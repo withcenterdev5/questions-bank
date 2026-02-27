@@ -24,7 +24,7 @@ class QuestionsScreen extends StatelessWidget {
     //2. error state
     if(questionState.error != null) {
       return Center(
-        child: Text("Error loading questions."),
+        child: Text("Error loading questions.${questionState.error!}"),
       );
     }
     //3. success state -> questions loaded

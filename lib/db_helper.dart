@@ -18,7 +18,7 @@ class DBHelper {
     final path = join(Directory.systemTemp.path, 'app.db');
     final db = sqlite3.open(path);
 
-    db.execute("create table if not exists questions (id varchar(64), name text, answer text, timer int)");
+    db.execute("create table if not exists questions (id varchar(64), name text, answer text, timer text)");
 
     return db;
   }
