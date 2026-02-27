@@ -35,6 +35,7 @@ class QuestionsScreen extends StatelessWidget {
       itemBuilder: (context, index) {
         final question = questionState.questions[index];
         return Card(
+          margin: EdgeInsets.all(15.00),
           child: Padding(
             padding: const EdgeInsets.all(15.0),
             child: Column(
@@ -43,10 +44,20 @@ class QuestionsScreen extends StatelessWidget {
                 Row(
                   mainAxisAlignment: .spaceBetween,
                   children: [
-                    Text(question.name),
-                    IconButton(onPressed: (){ _showEditDialog(context, question); }, icon: Icon(Icons.edit))
+                    Text('Q: ${question.name}', style: Theme.of(context).textTheme.titleLarge,),
+                    Row(
+                      mainAxisAlignment: .end,
+                      children: [
+                        IconButton(onPressed: (){ _showEditDialog(context, question); }, icon: Icon(Icons.edit)),
+                        IconButton(onPressed: (){ _showDeleteDialog(context, question); }, icon: Icon(Icons.delete, color: Colors.red,)),
+                      ],
+                    )
                   ],
-                )
+                ),
+                SizedBox(height: 30),
+                Text('A: ${question.answer}', style: Theme.of(context).textTheme.bodyLarge,),
+                Text('Timer: ${question.timer}', style: Theme.of(context).textTheme.bodyLarge,),
+
               ],
             ),
           ),
@@ -77,6 +88,18 @@ class QuestionsScreen extends StatelessWidget {
         actions: [
           TextButton(onPressed: (){Navigator.of(context).pop(); }, child: Text("cancel")),
           TextButton(onPressed: (){ context.read<QuestionState>().updateQuestion(question.id, Question(id: question.id, name: nameController.text, answer: question.answer, timer: question.timer)); Navigator.of(context).pop(); }, child: Text("save")),
+        ],
+      );
+    },);
+  }
+  
+  void _showDeleteDialog(BuildContext context, Question question) {
+    showDialog(context: context, builder: (context) {
+      return AlertDialog(
+        title: Text("Delete question: ${question.name}?"),
+        actions: [
+          TextButton(onPressed: (){Navigator.of(context).pop(); }, child: Text("cancel")),
+          TextButton(onPressed: (){ context.read<QuestionState>().deleteQuestion(question.id); Navigator.of(context).pop(); }, child: Text("delete")),
         ],
       );
     },);

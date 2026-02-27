@@ -69,6 +69,21 @@ class QuestionState extends ChangeNotifier{
     }
   }
 
+  //UPDATE
+  void deleteQuestion(String id){
+    _isLoading = true;
+    _error = null;
+    notifyListeners();
+    try {
+      _questionRepository.deleteQuestion(id);
+      getQuestions();
+    } catch (e) {
+      _error = e.toString();
+    }finally{
+      _isLoading  = false;
+      notifyListeners();
+    }
+  }
 
 
 }

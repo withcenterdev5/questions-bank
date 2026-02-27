@@ -23,4 +23,8 @@ class QuestionService {
   void updateQuestion(String id, Question question){
     DBHelper.updateQuestion(id, question);
   }
+
+   void deleteQuestion(String id){
+    DBHelper.deleteQuestion(id);
+  }
 }
