@@ -63,7 +63,6 @@ class CreateQuestionScreen extends StatelessWidget {
                   )
                 );
                 clearTextFields();
-                context.go('/questions');
               }, child: Text("Create"))
             ],
           ),
